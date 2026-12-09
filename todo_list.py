@@ -1,5 +1,6 @@
 import streamlit as st
 from task import Task
+from jokes import get_joke
 
 if "task_list" not in st.session_state:
     st.session_state.task_list = []
@@ -24,6 +25,12 @@ with st.sidebar:
 
     if st.button("Add task", type="primary"):
         add_task(task)
+
+if "joke" not in st.session_state:
+    api_key = st.secrets["jokes_api"]["api_key"]
+    st.session_state.joke = get_joke(api_key)
+
+st.info(st.session_state.joke)
 
 total_tasks = len(task_list)
 completed_tasks = sum(task.is_done for task in task_list)
